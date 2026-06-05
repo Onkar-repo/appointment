@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html> 
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="generator" content="RocketCake">
+	<title></title>
+	<link rel="stylesheet" type="text/css" href="index_html.css?h=48772a6c">
+</head>
+<script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "Uze0LHi9T0H8BuYmY",
+      });
+   })();
+</script>
+
+<script>
+async function doSubmit()
+{
+const dataTBP = "Ashwini Fusion\n8969656598\n17-04-2026\n16:50";
+const response = await fetch('http://localhost:8080/servletd/My',{
+    method: "POST", // *GET, POST, PUT, DELETE, etc.
+    headers: {
+      "Content-Type": "text/html",
+	  "Access-Control-Allow-Origin": "*",
+    },
+    body: dataTBP, // body data type must match "Content-Type" header
+  });
+   if (!response.ok) {
+    throw new Error(`HTTP error! Status: ${response.status}`);
+  }
+const text = await response.text();
+console.log(text);
+
+
+
+let params = {
+name : "Devi Clinic",
+to_email : "onkarkulak@gmail.com",  //Patient_Email_Id
+title : "Appointment Booked!" ,
+message : "Dear " + text.split('\n', 5)[0] + ", \n\nPlease find your booking details of your appointment.\n\nName: " + text.split('\n', 5)[0] + "\nContact: " + text.split('\n', 5)[1] + "\nDate: " + text.split('\n', 5)[2] + "\nTime: " + text.split('\n', 5)[3] + "\nSerial Number: " + text.split('\n', 5)[4]
+}
+emailjs.send("service_vg8q5r9","template_fkq4cig",params).then(alert("Acknowledged successfully on your email!"));
+
+document.getElementById('innerMost_button_27858737').textContent="Done!"; 
+} 
+</script>
+<body>
+  <span class="textstyle4"><br/><br/>                  </span>
+  <div id="button_27858737" onClick="doSubmit().catch((error) => console.error('Error:', error));" onMouseOver="document.getElementById('button_27858737').style.cursor = 'pointer'">
+    <div class="vcenterstyle1"><div class="vcenterstyle2">      <div class="textstyle2">
+        <span id="innerMost_button_27858737" class="textstyle6">Submit</span>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</body>
+</html>

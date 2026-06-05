@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment</title>
+    <style>
+        /* CSS Styling */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #eef2f3;
+            font-family: sans-serif;
+        }
+
+        .small-form {
+            max-width: 400px;
+            width: 100%;
+            padding: 25px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #555;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4a90e2;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            background-color: #357abd;
+        }
+		.aca:visited{
+		color : #800080;
+		}
+    </style>
+</head>
+<script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "Uze0LHi9T0H8BuYmY",
+      });
+   })();
+</script>
+
+<script>
+function validateInput()
+{
+const isOnlyDigits = (str) => /^\d+$/.test(str);
+if(document.getElementById('name').value==="")
+{alert("Name can not be blank.");document.getElementById('name').focus();}
+else if(!isOnlyDigits(document.getElementById('subject').value))
+{alert("Contact can not be a non-numeric.");document.getElementById('subject').focus();}
+else if(!document.getElementById('date').value)
+{alert("Invalid date.");document.getElementById('date').focus();}
+else if(!document.getElementById('time').value)
+{alert("Invalid time.");document.getElementById('time').focus();}
+else
+{
+return true;
+}
+return false;
+}
+async function doSubmit()
+{
+if(validateInput())
+{
+const em=prompt("Enter email Id:","");
+
+const dataTBP =   document.getElementById('name').value + "\n"+ document.getElementById('subject').value + "\n" + document.getElementById('date').value + "\n" + document.getElementById('time').value;
+const response = await fetch('https://ogkapps.info/appointment/My',{
+    method: "POST", // *GET, POST, PUT, DELETE, etc.
+    headers: {
+      "Content-Type": "text/html",
+	  "Access-Control-Allow-Origin": "*",
+    },
+    body: dataTBP, // body data type must match "Content-Type" header
+  });
+   if (!response.ok) {
+    
+  if(response.status===409)
+  alert("Already occupied. Can not book.");
+  throw new Error(`HTTP error! Status: ${response.status}`);
+  }
+const text = await response.text();
+console.log(text);
+
+
+
+let params = {
+name : "Devi Clinic",
+to_email : em,  //Patient_Email_Id
+title : "Appointment Booked!" ,
+message : "Dear " + text.split('\n', 5)[0] + ", \n\nPlease find your booking details of your appointment.\n\nName: " + text.split('\n', 5)[0] + "\nContact: " + text.split('\n', 5)[1] + "\nDate: " + text.split('\n', 5)[2] + "\nTime: " + text.split('\n', 5)[3] + "\nSerial Number: " + text.split('\n', 5)[4]
+}
+emailjs.send("service_vg8q5r9","template_fkq4cig",params).then(alert("Will be acknowledged on your email if entered correct id!")).catch((error) => console.error('Error:', error));
+
+document.getElementById('subReq').style.visibility="hidden"; 
+}
+} 
+async function appendDate()
+{
+
+const response = await fetch('https://ogkapps.info/appointment/customdate',{
+    method: "POST", // *GET, POST, PUT, DELETE, etc.
+    headers: {
+      "Content-Type": "text/html",
+	  "Access-Control-Allow-Origin": "*",
+    },
+    body: document.getElementById('date').value, // body data type must match "Content-Type" header
+  });
+   if (!response.ok) {
+    throw new Error(`HTTP error! Status: ${response.status}`);
+  }
+const text = await response.text();
+
+document.documentElement.innerHTML = "";
+document.documentElement.innerHTML = text;
+//Document.body.innerHTML = text;
+console.log(text);
+/*
+const link = document.getElementById('ca');
+console.log(document.getElementById('date').value);
+if(document.getElementById('date').value==="")
+alert("Date not selected.");
+else
+link.href+=document.getElementById('date').value; 
+console.log(link.href);
+*/
+
+}
+</script>
+
+<body onLoad="document.getElementById('date').valueAsDate = new Date(); document.getElementById('name').focus();">
+
+    <!-- HTML Structure -->
+    <form class="small-form" >
+        <div class="form-group">
+            <label for="name"></label>
+            <input type="text" id="name" name="name" placeholder="Visitor Name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="subject"></label>
+            <input type="text" id="subject" name="subject" placeholder="Contact Number" required>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="date">Appointment Date</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+            <div class="form-group">
+                <label for="time">Appointment Time</label>
+                <input type="time" id="time" name="time" required>
+            </div>
+			
+			
+			
+        </div>
+
+        <button id="subReq" type="button" class="submit-btn" onClick="doSubmit().catch((error) => console.error('Error:', error));">Submit Request</button>
+    
+	<br><br>
+	<div class="form-row">
+	<a id="fl" onMouseOver="document.getElementById('fl').style.cursor = 'pointer'" style="color: rgb(0, 128, 255);" href="https://ogkapps.info/appointment/FullList" target="_blank"><u>Full List</u></a>
+	&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&nbsp;&nbsp;
+	<a id="ca" onMouseOver="document.getElementById('ca').style.cursor = 'pointer'" style="color: rgb(0, 128, 255);"onClick="appendDate().catch((error) => console.error('Error:', error));"><u>Check Availability</u></a>
+	
+			</div>
+	</form>
+
+</body>
+</html>
