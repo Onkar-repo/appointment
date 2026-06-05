@@ -22,6 +22,32 @@ public class My extends HttpServlet {
 		else
 		return Integer.parseInt(lastLine);
 	}
+	static boolean isHoliday(String d)
+	{
+		// to be implemented
+		return true;
+	}
+	
+	static boolean isForceClose()
+	{
+		// to be implemented
+		return true;
+	}
+	static boolean isBreakOrNonWorkingTime(int rTimeMin)
+	{
+	if(rTimeMin < 600 || rTimeMin > 1320 || (rTimeMin>825 && rTimeMin<900)  || (rTimeMin>1065 && rTimeMin<1110))
+			return true;
+		else
+			return false;
+		
+	}
+	static boolean isTimeOverlap(int rTimeMin, int eTimeMin)
+	{
+		if(Math.abs(rTimeMin-eTimeMin) < 15)
+			return true;
+		else
+			return false;
+	}
 	
 	static boolean isDupOrOverlap(String reqData, String fullPath)
 	{
@@ -33,17 +59,27 @@ public class My extends HttpServlet {
     while ((line = br.readLine()) != null) {
         
 		if(line.equals("\n"))
-			return false;
+		return false;
+		
 		line2 = br.readLine();
 		line3 = br.readLine();
 		line4 = br.readLine();
 		line5 = br.readLine();
-				
-		if(line3.equalsIgnoreCase(fields[2]) && line4.equalsIgnoreCase(fields[3]))
+		System.out.println(line4 + " and " + fields[3].substring(0,2));
+		
+		int rTimeMin = Integer.parseInt(fields[3].substring(3));
+		int eTimeMin =  Integer.parseInt(line4.substring(3));
+		int rTimeHr = Integer.parseInt(fields[3].substring(0,2));
+		int eTimeHr =  Integer.parseInt(line4.substring(0,2)); 
+		
+		
+		
+		
+		if((line3.equalsIgnoreCase(fields[2]) && isTimeOverlap(rTimeHr*60+rTimeMin, eTimeHr*60+eTimeMin)) || isBreakOrNonWorkingTime(rTimeHr*60+rTimeMin))
 		{serialNumber--;return true;}
 	
 		}
-} catch (IOException e) {
+} catch (Exception e) {
     e.printStackTrace();
 }	
 	return false;	
@@ -56,6 +92,11 @@ public class My extends HttpServlet {
 		
 		if(!isDupOrOverlap(data, fullPath))
 		{
+		String fields[] = data.split("\n");
+		int rTimeMin = Integer.parseInt(fields[3].substring(3));
+		int rTimeHr = Integer.parseInt(fields[3].substring(0,2));
+		if(isBreakOrNonWorkingTime(rTimeHr*60+rTimeMin))
+		return false;
 		
 		try (BufferedWriter bw = new BufferedWriter(new FileWriter(fullPath, true))) {
     bw.write(data);
