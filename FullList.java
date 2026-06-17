@@ -14,15 +14,13 @@ public class FullList extends HttpServlet {
 			
 			String filePath = getServletContext().getRealPath("/MasterAppointmentList.txt");
 				System.out.println(filePath);
-
-//File myFile = new File(filePath);
 			
 			
 			pathInfo=request.getRequestURI();
-			//	System.out.println(pathInfo);
+			
 				String today=new SimpleDateFormat("dd-MM-yyyy").format(new Date());
 				pathInfo = pathInfo.substring(13);
-			//	System.out.println(pathInfo);
+			
 		response.setContentType("text/html");
 		response.addHeader("Access-Control-Allow-Origin", "*");
         PrintWriter out = response.getWriter();
@@ -87,10 +85,10 @@ if(pathInfo.equalsIgnoreCase("FullList"))
 		try (BufferedReader br = new BufferedReader(new FileReader(getServletContext().getRealPath("/MasterAppointmentList.txt")))) {
     String line1, line2, line3, line4, line5;
 	out.println("<html><title>Appointment List</title><body>");
-    out.println("<h2>Appointment List</h2>");
+    out.println("<h2>Appointments On: " + today + "</h2><h6><br>Working Hours: 10 AM - 2 PM | 3 PM - 6 PM | 6.30 PM - 10 PM</h6>");
     out.println("<table border='1' cellpadding='10'>");
     // 3. Define the Table Header
-    out.println("<tr><th>Patient Name</th><th>Contact</th><th>Appointment Date</th><th>Time</th><th>Serial Number</th></tr>");
+    out.println("<tr><th>Visitor Name</th><th>Contact</th><th>Time</th></tr>");
     while ((line1 = br.readLine()) != null) {
 		if(line1.equals("\n"))
 			break;
@@ -99,14 +97,14 @@ if(pathInfo.equalsIgnoreCase("FullList"))
 		line4 = br.readLine();
 		line5 = br.readLine();
 		if(line3.equals(today))
-		out.println("<tr><td>"+line1+"</td><td>"+line2+"</td><td>"+line3+"</td><td>"+line4+"</td><td>"+line5+"</td></tr>");
+		out.println("<tr><td>"+line1+"</td><td>"+line2+"</td><td>"+line4+"</td></tr>");
 		}
 		
 	} catch (IOException e) {
     e.printStackTrace();
 	}
-    // 5. Close the table and HTML tags
-    out.println("</table>");
+    
+	out.println("</table>");
     out.println("</body></html>");
 		
 				
