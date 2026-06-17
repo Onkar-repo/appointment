@@ -65,7 +65,6 @@ public class My extends HttpServlet {
 		line3 = br.readLine();
 		line4 = br.readLine();
 		line5 = br.readLine();
-		System.out.println(line4 + " and " + fields[3].substring(0,2));
 		
 		int rTimeMin = Integer.parseInt(fields[3].substring(3));
 		int eTimeMin =  Integer.parseInt(line4.substring(3));
@@ -100,9 +99,9 @@ public class My extends HttpServlet {
 		
 		try (BufferedWriter bw = new BufferedWriter(new FileWriter(fullPath, true))) {
     bw.write(data);
-    bw.newLine(); // Adds a platform-dependent newline
+    bw.newLine();
 	System.out.println("Appointment data saved.");
-	//System.out.println(System.getProperty("user.dir"));
+	
 } catch (IOException e) {
     e.printStackTrace();
 }
@@ -155,33 +154,12 @@ return false;
 	}
 	protected void doOptions(HttpServletRequest req, HttpServletResponse resp) 
             throws ServletException, IOException {
-        // Set CORS headers to allow browser preflight requests
+       
         resp.setHeader("Access-Control-Allow-Origin", "*");
         resp.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
         resp.setHeader("Access-Control-Allow-Headers", "Access-Control-Allow-Origin, Content-Type, Authorization");
-        
-        // Max Age tells the browser to cache this OPTIONS response for 24 hours
         resp.setHeader("Access-Control-Max-Age", "86400");
-        
-        // Standard "Allow" header listing supported methods
         resp.setHeader("Allow", "GET, POST, OPTIONS");
-        
-        // Ensure the response status is 200 (OK) or 204 (No Content)
         resp.setStatus(HttpServletResponse.SC_OK);
     }
 }
-
-/*
-Appointment Request Body Content Sequentially In A String Format
-
-Patient_Name
-Patient_Contact
-Appointment Date DD/MM/YYYY
-Appointment Time HH:MM (24HRS)
-
-Onkar Kulkarni
-8766516539
-20.04.2026
-19:00
-
-*/
